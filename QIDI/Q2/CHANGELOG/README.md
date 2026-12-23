@@ -49,8 +49,8 @@ using this machine's own measured values rather than copying the X-Max 4's.
   the where screen gives the chute-blob reason for the middle of the bed;
   both scale screens call a custom counts/gf a last resort. Wording only.
 - [2026-12-11 — abort_gf, max_flow, QMAX= and Stage 1's limits](2026-12-11-abort-gf-max-flow.md) —
-  options for a hotend with its own load cell (a Phaetus Conch reads 85.6
-  counts/gf and ~4,500 gf at 26 mm³/s of PETG): a configurable force abort,
+  options for a hotend with its own load cell (a Phaetus Conch reads 180
+  counts/gf and ~3,650 gf at 25 mm³/s of PETG): a configurable force abort,
   a max-flow cap, `QMAX=` to skip Stage 1, and configurable variance and
   settled-slope limits. All default to the old behaviour. Every force
   module, `qidi_pa_envelope.py`, both orchestrators, the .cfg, a new test.
