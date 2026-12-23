@@ -361,11 +361,11 @@ class QidiFlowRamp:
         self.max_flow = config.getfloat('max_flow', SEARCH_MAX_Q, above=1.,
                                         maxval=SEARCH_MAX_Q)
         # The two equilibrium tests, in gf so they mean the same on any cell.
-        # Both defaults were tuned on the stock cell; a cell or hotend with
-        # more force per mm3/s also has more noise and drift at the same
-        # flow, and can fail them without slipping. variance_gf is the
-        # within-step sd that counts as slip (VARIANCE_ABORT= still wins for
-        # one run); settled_slope_gf_s is the drift a settled step may have.
+        # Both defaults were tuned on the stock cell; another cell or hotend
+        # can read noisier at the same flow, and fail them without slipping.
+        # variance_gf is the within-step sd that counts as slip
+        # (VARIANCE_ABORT= still wins for one run); settled_slope_gf_s is the
+        # drift a settled step may have.
         self.variance_gf = config.getfloat('variance_gf', DEFAULT_VARIANCE_GF,
                                            minval=0.)
         self.settled_slope_gf_s = config.getfloat(
