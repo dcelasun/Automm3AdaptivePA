@@ -148,51 +148,31 @@ cell reading *lower* than configured.
 ## A different hotend (Phaetus Conch)
 
 **The scale above is for QIDI's stock hotend only.** The strain gauge is
-part of the hotend, so a hotend swap brings a new load cell, and 201 no
-longer describes it. A Phaetus Conch on a Q2 reads **85.6 counts/gf**: 10
-points from 65 to 1608 g against a kitchen scale, drift-corrected fit,
-R² 0.99996. The stock hotend's cell on the same printer, measured the same
-way, read 178.76.
+part of the hotend, so a hotend swap brings a new load cell. Measure it after
+a swap, with the main README's method, and use the number in both the `.cfg`
+and the wizard's scale screen. A Phaetus Conch on a Q2 reads
+**180 counts/gf**: 10 points from 220 to 1702 g against a kitchen scale,
+drift-corrected fit, R² 0.99995. Left at 201, its forces would read about 10%
+low and the abort would fire about 12% late.
 
-Left at 201 on a Conch, every force reads 2.35× low and the abort fires 2.35×
-late. So after a hotend swap, measuring is not a last resort: use the main
-README's method, and use the number in both the `.cfg` and the wizard's
-scale screen.
-
-The Conch also needs far more force for the same flow. PETG at 250 °C read
-~900 gf at 5 mm³/s, ~2,300 at 15, ~4,050 at 25 and ~4,570 at 26. The
-default 1650 gf abort would stop Stage 1 near 11 mm³/s, below what that
-filament prints at. Settings used on a Q2 + Conch (set each in every section
-the `.cfg` comments name):
+The default 1650 gf abort is also too low for it. PETG at 250 °C read ~900 gf
+at 5 mm³/s, ~2,100 at 15 and ~3,650 at 25, so Stage 1 would stop near
+11 mm³/s, below what that filament prints at. Settings used on a Q2 + Conch
+(set each in every section the `.cfg` comments name):
 
 ```ini
-counts_per_gf: 85        # measured 85.6, rounded down
+counts_per_gf: 180
 abort_gf: 5000
 max_flow: 30             # Phaetus rates the Conch at 33 mm3/s
-variance_gf: 45
-settled_slope_gf_s: 8
+variance_gf: 45          # a good step at 25 mm3/s read 40.1; the default is 35
+settled_slope_gf_s: 8    # the default of 6 would have done here
 ```
 
-- `abort_gf: 5000` lets Stage 1 reach the extruder's real limit. Past it,
-  the force runs away (370-1,170 gf/s) and the abort ends the run within
-  3-5 s.
-- `variance_gf` / `settled_slope_gf_s` come from a Stage 1 run checked
-  against a filament motion sensor. Steps that did not slip reached 36.6 gf
-  sd and 5.5 gf/s of drift, which fail the defaults of 35 and 6.
-
-Results with these settings, Sunlu PETG at 250 °C on a new nozzle:
-- **Stage 1:** limit 26, working max 22.0 mm³/s. Orca's flow test showed
-  the extruder skipping from 27.1 (working 23).
-- **Stage 3** (`QIDI_AUTO_CALIBRATE_BED TEMP=250 QMAX=22`): K 0.0527 at
-  3.3 mm³/s, 0.0695 at 5.3, 0.0575 at 8.5, 0.0569 at 13.7 and 0.0448 at 22.
-- **On a print:** a wall tower sliced in five bands at 3-20 mm³/s, printed
-  with that table and with a fixed 0.035 from Orca's PA pattern. The table
-  was at least as good in every band, and better at 20 mm³/s, where the
-  fixed-PA seam bulged and the adaptive one stayed even.
-
-Other hotends with their own load cell need the same steps: measure
-`counts_per_gf`, then set `abort_gf` and `max_flow` from the hotend's
-rating.
+Results, Sunlu PETG at 250 °C:
+- **Stage 1:** limit 25, working max 21.0 mm³/s. Orca's flow test showed
+  defects from 26.9.
+- **Stage 3** (`QIDI_AUTO_CALIBRATE_BED TEMP=250 QMAX=22`): K 0.0554 at
+  3.3 mm³/s, 0.0613 at 5.3, 0.0524 at 8.5, 0.0449 at 13.7 and 0.0444 at 22.
 
 ---
 
